@@ -2,300 +2,172 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Черешня > Вишня</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#850027">
+<title>Cherry Club — Черешня круче вишни</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap');
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    font-family: 'Montserrat', sans-serif;
-    background: #fff5f5;
-    color: #381019;
-}
-header {
-    background: #a50032;
-    color: white;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.logo {
-    font-size: 24px;
-    font-weight: 900;
-}
-header a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: 600;
-}
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #ff315c, #a50032);
-    color: white;
-}
-.hero h1 {
-    font-size: clamp(45px, 9vw, 100px);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 25px;
-}
-.hero p {
-    font-size: 20px;
-    max-width: 650px;
-    line-height: 1.7;
-}
-.emoji {
-    font-size: 100px;
-    margin-bottom: 25px;
-    animation: float 3s infinite ease-in-out;
-}
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-}
-.button {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 17px 35px;
-    background: white;
-    color: #a50032;
-    text-decoration: none;
-    border-radius: 40px;
-    font-weight: 900;
-    transition: .3s;
-}
-.button:hover {
-    transform: scale(1.08);
-}
-section {
-    padding: 90px 8%;
-}
-h2 {
-    font-size: 42px;
-    text-align: center;
-    margin-bottom: 45px;
-    font-weight: 900;
-}
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
-}
-.card {
-    background: white;
-    padding: 35px;
-    border-radius: 25px;
-    box-shadow: 0 10px 30px #a5003215;
-    transition: .3s;
-}
-.card:hover {
-    transform: translateY(-10px);
-}
-.card .icon {
-    font-size: 50px;
-    margin-bottom: 20px;
-}
-.card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-    color: #b0003a;
-}
-.card p {
-    line-height: 1.7;
-    color: #68434b;
-}
-.comparison {
-    background: #ffe1e7;
-}
-table {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-}
-th, td {
-    padding: 22px;
-    text-align: center;
-    border-bottom: 1px solid #f4d5dc;
-}
-th {
-    background: #a50032;
-    color: white;
-}
-.winner {
-    background: #fff0f3;
-    font-weight: 800;
-    color: #a50032;
-}
-.verdict {
-    text-align: center;
-    background: #a50032;
-    color: white;
-}
-.verdict h2 {
-    font-size: clamp(35px, 6vw, 65px);
-}
-.verdict p {
-    font-size: 20px;
-    line-height: 1.8;
-    max-width: 700px;
-    margin: auto;
-}
-footer {
-    background: #380019;
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-@media(max-width:600px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-    header a {
-        margin: 0 7px;
-        font-size: 13px;
-    }
-    section {
-        padding: 60px 6%;
-    }
-    h2 {
-        font-size: 32px;
-    }
-    th, td {
-        padding: 13px 7px;
-        font-size: 13px;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,sans-serif;background:#fff5f5;color:#381019}
+header{background:#850027;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:12px;font-weight:800}
+nav a:hover{color:#ffb7c8}
+.hero{min-height:85vh;padding:60px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;background:linear-gradient(#71002099,#710020bb),url('https://images.unsplash.com/photo-1611096265583-5d745206f2a0?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero .emoji{font-size:90px;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+.hero h1{font-size:clamp(43px,9vw,90px);font-weight:900;line-height:1.05;margin:20px 0}
+.hero p{font-size:16px;line-height:1.8;max-width:550px}
+.button{display:inline-block;background:white;color:#a50032;padding:17px 28px;border-radius:40px;text-decoration:none;font-size:13px;font-weight:900;margin-top:28px;transition:.3s}
+.button:hover{transform:scale(1.05)}
+section{padding:75px 7%}
+h2{text-align:center;font-size:clamp(27px,5vw,42px);font-weight:900;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 8px 25px #a5003215}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card-content{padding:24px}
+.card h3{color:#b0003a;font-size:21px;margin-bottom:12px}
+.card p{font-size:14px;line-height:1.8;color:#68434b}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:230px;object-fit:cover;border-radius:18px}
+.comparison{background:#ffe1e7}
+.table-wrap{overflow-x:auto;border-radius:18px}
+table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+td,th{padding:19px;text-align:center;border-bottom:1px solid #f4d5dc}
+th{background:#a50032;color:white}
+.winner{font-weight:900;color:#a50032;background:#fff0f3}
+.vote{text-align:center;background:#fff0f3}
+.vote p{line-height:1.8;font-size:14px}
+.vote-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:25px}
+.vote-buttons button{padding:17px 25px;border:0;border-radius:15px;background:#a50032;color:white;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit}
+.vote-buttons button:last-child{background:#641b34}
+.vote-buttons button:disabled{opacity:.5;cursor:default}
+.results{max-width:450px;margin:25px auto;text-align:left}
+.bar{height:15px;background:#ead4da;border-radius:20px;overflow:hidden;margin:8px 0 20px}
+.fill{height:100%;width:0;background:#c00040;border-radius:20px;transition:width .5s}
+.verdict{background:#a50032;color:white;text-align:center;padding:80px 25px}
+.verdict p{line-height:2;font-size:16px;max-width:700px;margin:auto}
+footer{background:#380019;color:white;text-align:center;padding:30px;font-size:12px;line-height:2}
+@media(max-width:650px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center;gap:14px}
+ nav a{font-size:10px}
+ section{padding:55px 18px}
+ .cards{grid-template-columns:1fr}
+ .card img{height:210px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img{height:160px}
+ table{font-size:11px}
+ td,th{padding:13px 6px}
+ .vote-buttons{flex-direction:column}
+ .vote-buttons button{width:100%}
 }
 </style>
 </head>
 <body>
 <header>
-    <div class="logo">🍒 CHERRY CLUB</div>
-    <nav>
-        <a href="#advantages">Преимущества</a>
-        <a href="#comparison">Сравнение</a>
-        <a href="#verdict">Вердикт</a>
-    </nav>
+<div class="logo">🍒 CHERRY CLUB</div>
+<nav>
+<a href="index.html">ГЛАВНАЯ</a>
+<a href="#advantages">ПРЕИМУЩЕСТВА</a>
+<a href="#gallery">ГАЛЕРЕЯ</a>
+<a href="#vote">ГОЛОСОВАНИЕ</a>
+<a href="reviews.html">ОТЗЫВЫ ★</a>
+</nav>
 </header>
 <div class="hero">
-    <div class="emoji">🍒</div>
-    <h1>ЧЕРЕШНЯ<br>КРУЧЕ ВИШНИ.</h1>
-    <p>
-        Пока вишня пытается доказать свою значимость,
-        черешня просто существует и побеждает.
-        Добро пожаловать на сторону вкуса.
-    </p>
-    <a href="#advantages" class="button">УЗНАТЬ ПРАВДУ ↓</a>
+<div class="emoji">🍒</div>
+<h1>ЧЕРЕШНЯ<br>КРУЧЕ ВИШНИ.</h1>
+<p>Не просто ягода. Символ лета, вкуса и превосходства. Добро пожаловать в Cherry Club.</p>
+<a class="button" href="#advantages">УЗНАТЬ ПРАВДУ ↓</a>
 </div>
 <section id="advantages">
-    <h2>ПОЧЕМУ ЧЕРЕШНЯ ЛУЧШЕ?</h2>
-    <div class="cards">
-        <div class="card">
-            <div class="icon">😋</div>
-            <h3>1. Вкус</h3>
-            <p>
-                Черешня сладкая, сочная и невероятно приятная.
-                Вишня же часто заставляет морщиться
-                от своей кислоты.
-            </p>
-        </div>
-        <div class="card">
-            <div class="icon">👑</div>
-            <h3>2. Статус</h3>
-            <p>
-                Черешня — настоящая королева летнего сезона.
-                Её появления ждут целый год.
-            </p>
-        </div>
-        <div class="card">
-            <div class="icon">☀️</div>
-            <h3>3. Атмосфера</h3>
-            <p>
-                Черешня ассоциируется с летом, солнцем,
-                отдыхом и прекрасным настроением.
-            </p>
-        </div>
-        <div class="card">
-            <div class="icon">💎</div>
-            <h3>4. Эстетика</h3>
-            <p>
-                Большая, блестящая, красивая ягода.
-                Черешня буквально создана для фотосессий.
-            </p>
-        </div>
-    </div>
+<h2>ПОЧЕМУ ЧЕРЕШНЯ?</h2>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611096265583-5d745206f2a0?auto=format&fit=crop&w=900&q=85" alt="Черешня">
+<div class="card-content"><h3>01. Вкус</h3><p>Сладкая, сочная и невероятно приятная. Черешня — удовольствие с первого укуса.</p></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1751227046868-2fff7ec5ebb7?auto=format&fit=crop&w=900&q=85" alt="Спелая черешня">
+<div class="card-content"><h3>02. Эстетика</h3><p>Глубокий красный цвет, блеск и идеальная форма. Настоящая королева фруктового мира.</p></div>
+</div>
+<div class="card"><div class="card-content"><h3>03. Атмосфера ☀️</h3><p>Лето, каникулы, солнце и отдых. Черешня — вкус самого лучшего времени года.</p></div></div>
+<div class="card"><div class="card-content"><h3>04. Статус 👑</h3><p>Черешню ждут целый год. Её появление — настоящее событие.</p></div></div>
+</div>
 </section>
-<section class="comparison" id="comparison">
-    <h2>БИТВА ВЕЛИКАНОВ</h2>
-    <table>
-        <tr>
-            <th>Критерий</th>
-            <th>🍒 Черешня</th>
-            <th>🍒 Вишня</th>
-        </tr>
-        <tr>
-            <td>Сладость</td>
-            <td class="winner">10/10</td>
-            <td>6/10</td>
-        </tr>
-        <tr>
-            <td>Сочность</td>
-            <td class="winner">10/10</td>
-            <td>8/10</td>
-        </tr>
-        <tr>
-            <td>Летнее настроение</td>
-            <td class="winner">100/10</td>
-            <td>7/10</td>
-        </tr>
-        <tr>
-            <td>Удобство перекуса</td>
-            <td class="winner">10/10</td>
-            <td>7/10</td>
-        </tr>
-        <tr>
-            <td>Общее впечатление</td>
-            <td class="winner">ПОБЕДИТЕЛЬ</td>
-            <td>УЧАСТНИК</td>
-        </tr>
-    </table>
+<section id="gallery">
+<h2>CHERRY GALLERY</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1611096265583-5d745206f2a0?auto=format&fit=crop&w=700&q=85" alt="Черешня">
+<img src="https://images.unsplash.com/photo-1751227046868-2fff7ec5ebb7?auto=format&fit=crop&w=700&q=85" alt="Ягоды">
+<img src="https://images.unsplash.com/photo-1528821128474-27f963b062bf?auto=format&fit=crop&w=700&q=85" alt="Фрукты">
+</div>
 </section>
-<section class="verdict" id="verdict">
-    <h2>ВЕРДИКТ ОКОНЧАТЕЛЬНЫЙ.</h2>
-    <p>
-        Мы провели исследование, рассмотрели аргументы
-        и пришли к единственному возможному выводу:
-        черешня — это не просто ягода.
-        Это образ жизни, философия и символ лета.
-        <br><br>
-        Вишня, без обид. Но конкуренция была нечестной.
-        <br><br>
-        <strong>ДА ЗДРАВСТВУЕТ ЧЕРЕШНЯ! 🍒</strong>
-    </p>
-    <a href="#" class="button" onclick="alert('Ты сделал правильный выбор. Добро пожаловать в Cherry Club! 🍒')">
-        Я НА СТОРОНЕ ЧЕРЕШНИ
-    </a>
+<section class="comparison">
+<h2>БИТВА ВЕЛИКАНОВ</h2>
+<div class="table-wrap">
+<table>
+<tr><th>КРИТЕРИЙ</th><th>ЧЕРЕШНЯ</th><th>ВИШНЯ</th></tr>
+<tr><td>Сладость</td><td class="winner">10/10</td><td>6/10</td></tr>
+<tr><td>Сочность</td><td class="winner">10/10</td><td>8/10</td></tr>
+<tr><td>Лето</td><td class="winner">100/10</td><td>7/10</td></tr>
+<tr><td>Итог</td><td class="winner">ПОБЕДА</td><td>ПОРАЖЕНИЕ</td></tr>
+</table>
+</div>
 </section>
-<footer>
-    © 2026 CHERRY CLUB | Создано во имя черешни 🍒
-    <br>
-    <small>Любовь к вишне не запрещена, но вызывает вопросы.</small>
-</footer>
+<section class="vote" id="vote">
+<h2>ТВОЙ ВЫБОР 🍒</h2>
+<p>Хватит споров. На чьей стороне ты?</p>
+<div class="vote-buttons">
+<button onclick="vote('sweet')">🍒 Я ЗА ЧЕРЕШНЮ</button>
+<button onclick="vote('sour')">🍒 Я ЗА ВИШНЮ</button>
+</div>
+<div id="message"></div>
+<div class="results">
+<strong>Черешня: <span id="sweet">0</span>%</strong>
+<div class="bar"><div class="fill" id="sweetBar"></div></div>
+<strong>Вишня: <span id="sour">0</span>%</strong>
+<div class="bar"><div class="fill" id="sourBar" style="background:#641b34"></div></div>
+<p id="total"></p>
+</div>
+<small>Голоса сохраняются только в браузере конкретного устройства.</small>
+</section>
+<section class="verdict">
+<h2>ВЕРДИКТ ОКОНЧАТЕЛЬНЫЙ.</h2>
+<p>Черешня — это не просто ягода. Это философия, эстетика и символ лета.<br><br><strong>ДА ЗДРАВСТВУЕТ ЧЕРЕШНЯ! 🍒</strong></p>
+<a class="button" href="reviews.html">ПОЧИТАТЬ ОТЗЫВЫ →</a>
+</section>
+<footer>© 2026 CHERRY CLUB 🍒<br>Создано во имя черешни.</footer>
+<script>
+let votes=JSON.parse(localStorage.getItem('cherryVotes')||'{"sweet":0,"sour":0}');
+let myVote=localStorage.getItem('myCherryVote');
+function render(){
+let total=votes.sweet+votes.sour;
+let a=total?Math.round(votes.sweet/total*100):0;
+let b=total?100-a:0;
+document.getElementById('sweet').textContent=a;
+document.getElementById('sour').textContent=b;
+document.getElementById('sweetBar').style.width=a+'%';
+document.getElementById('sourBar').style.width=b+'%';
+document.getElementById('total').textContent='Голосов на этом устройстве: '+total;
+if(myVote){
+document.getElementById('message').textContent='Твой голос уже учтён! 🍒';
+document.querySelectorAll('.vote-buttons button').forEach(x=>x.disabled=true);
+}
+}
+function vote(choice){
+if(myVote)return;
+votes[choice]++;
+myVote=choice;
+localStorage.setItem('cherryVotes',JSON.stringify(votes));
+localStorage.setItem('myCherryVote',choice);
+render();
+}
+render();
+</script>
 </body>
 </html>
