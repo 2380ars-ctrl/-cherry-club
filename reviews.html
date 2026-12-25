@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#850027">
+<title>Отзывы — Cherry Club</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;background:#fff5f5;color:#381019}
+header{background:#850027;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:22px;font-weight:900}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:12px;font-weight:800}
+.hero{text-align:center;background:linear-gradient(140deg,#ff4164,#850027);color:white;padding:75px 20px}
+.hero h1{font-size:clamp(35px,8vw,65px);font-weight:900}
+.hero p{margin-top:15px;line-height:1.8;font-size:14px}
+main{max-width:850px;margin:auto;padding:55px 20px}
+h2{text-align:center;font-size:30px;margin-bottom:30px}
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.review{background:white;padding:25px;border-radius:20px;box-shadow:0 7px 25px #a5003210}
+.review h3{color:#a50032;font-size:19px;margin-bottom:10px}
+.stars{color:#d18a16;letter-spacing:3px;margin-bottom:15px}
+.review p{font-size:14px;line-height:1.8;color:#68434b}
+.tag{display:inline-block;background:#ffe1e7;color:#a50032;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;margin-bottom:12px}
+form{margin-top:55px;background:#ffe1e7;padding:28px;border-radius:22px}
+form h2{margin-bottom:20px}
+input,textarea{width:100%;padding:15px;border:1px solid #e8c5ce;border-radius:12px;margin-bottom:13px;font-family:inherit;font-size:14px;background:white}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;padding:17px;background:#a50032;color:white;border:0;border-radius:13px;font-weight:900;font-family:inherit;font-size:14px;cursor:pointer}
+button:hover{background:#780022}
+.note{text-align:center;font-size:11px;color:#80505b;line-height:1.7;margin-top:15px}
+footer{background:#380019;color:white;text-align:center;padding:30px;font-size:12px;line-height:2}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:13px}
+nav a{font-size:10px}
+.reviews{grid-template-columns:1fr}
+main{padding:40px 17px}
+form{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🍒 CHERRY CLUB</div>
+<nav>
+<a href="index.html">ГЛАВНАЯ</a>
+<a href="index.html#advantages">ПРЕИМУЩЕСТВА</a>
+<a href="index.html#vote">ГОЛОСОВАНИЕ</a>
+<a href="reviews.html">ОТЗЫВЫ ★</a>
+</nav>
+</header>
+<div class="hero">
+<h1>CHERRY REVIEWS</h1>
+<p>Истории людей, которые знают настоящую ценность черешни.</p>
+</div>
+<main>
+<h2>ОТЗЫВЫ УЧАСТНИКОВ</h2>
+<div class="reviews" id="reviews">
+<div class="review">
+<span class="tag">ОТЗЫВ №001</span>
+<h3>Ника</h3>
+<div class="stars">★★★★★</div>
+<p>До того как я не поела вишню, я не любила кошкомальчиков. 🍒</p>
+</div>
+<div class="review">
+<span class="tag">ОТЗЫВ №002</span>
+<h3>Анонимный ценитель</h3>
+<div class="stars">★★★★★</div>
+<p>Черешня — лучшее, что случалось с летом. Ни одна ягода не сравнится!</p>
+</div>
+<div class="review">
+<span class="tag">ОТЗЫВ №003</span>
+<h3>Бывший фанат вишни</h3>
+<div class="stars">★★★★★</div>
+<p>Попробовал черешню и больше не вернулся назад. Теперь я на правильной стороне.</p>
+</div>
+<div class="review">
+<span class="tag">ОТЗЫВ №004</span>
+<h3>Участник клуба</h3>
+<div class="stars">★★★★★</div>
+<p>Поддерживаю движение. Черешня — это не просто ягода, это стиль жизни.</p>
+</div>
+</div>
+<form id="reviewForm">
+<h2>ОСТАВИТЬ ОТЗЫВ 🍒</h2>
+<input id="name" maxlength="35" placeholder="Твоё имя" required>
+<textarea id="message" maxlength="300" placeholder="Расскажи, почему ты выбираешь черешню..." required></textarea>
+<button type="submit">ОПУБЛИКОВАТЬ ОТЗЫВ</button>
+<p class="note">Отзывы, добавленные здесь, сохраняются в браузере этого устройства. Они не отправляются другим посетителям. Не указывай личные данные.</p>
+</form>
+</main>
+<footer>
+© 2026 CHERRY CLUB 🍒<br>
+Создано во имя черешни.
+</footer>
+<script>
+const storageKey='cherryClubReviews';
+let saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+function addCard(item){
+const card=document.createElement('div');
+card.className='review';
+const tag=document.createElement('span');
+tag.className='tag';
+tag.textContent='ОТЗЫВ УЧАСТНИКА';
+const name=document.createElement('h3');
+name.textContent=item.name;
+const stars=document.createElement('div');
+stars.className='stars';
+stars.textContent='★★★★★';
+const message=document.createElement('p');
+message.textContent=item.message;
+card.append(tag,name,stars,message);
+document.getElementById('reviews').appendChild(card);
+}
+saved.forEach(addCard);
+document.getElementById('reviewForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value.trim();
+const message=document.getElementById('message').value.trim();
+if(!name||!message)return;
+const item={name,message};
+saved.push(item);
+localStorage.setItem(storageKey,JSON.stringify(saved));
+addCard(item);
+this.reset();
+alert('Спасибо за отзыв! Да здравствует черешня 🍒');
+});
+</script>
+</body>
+</html>
